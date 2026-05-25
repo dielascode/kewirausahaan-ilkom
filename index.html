@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dapur Klepon — Jajanan Pasar Tradisional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #F2F8F0;
+            --fg: #1C3020;
+            --card: #FFFFFF;
+            --muted: #6B8F71;
+            --border: rgba(28, 48, 32, 0.12);
+            --primary: #3D6B4F;
+            --secondary: #E4F0E2;
+            --accent: #C17D3C;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #A8C9A8;
+            border-radius: 3px;
+        }
+
+        /* ── Header ── */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 48px;
+            border-bottom: 1px solid var(--border);
+            background: var(--card);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .logo-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: 0.02em;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            font-size: 13px;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--fg);
+        }
+
+        .btn-pesan {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 18px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            font-family: inherit;
+            transition: opacity 0.2s;
+        }
+
+        .btn-pesan:hover {
+            opacity: 0.88;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 32px;
+            align-items: end;
+            padding: 60px 48px;
+            background: var(--secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero h1 {
+            font-family: 'Lora', serif;
+            font-size: clamp(36px, 5.5vw, 60px);
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--primary);
+        }
+
+        .hero-sub {
+            max-width: 280px;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* ── Filter bar ── */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 14px 48px;
+            border-bottom: 1px solid var(--border);
+            background: var(--card);
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.18s;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover {
+            color: var(--fg);
+            border-color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .filter-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* ── Product Grid ── */
+        main {
+            padding: 32px 48px;
+            background: var(--bg);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--card);
+            cursor: pointer;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+
+        .product-card:hover {
+            border-color: rgba(61, 107, 79, 0.4);
+            box-shadow: 0 8px 24px rgba(28, 48, 32, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .card-image {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.82;
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        .product-card:hover .card-image img {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            padding: 3px 9px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 3px;
+        }
+
+        .card-category {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 3px 8px;
+            border-radius: 3px;
+        }
+
+        .card-body {
+            padding: 18px;
+        }
+
+        .card-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .card-name {
+            font-family: 'Lora', serif;
+            font-size: 17px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .card-subtitle {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .card-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .card-tagline {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .card-cta {
+            margin-top: 14px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .product-card:hover .card-cta {
+            opacity: 1;
+        }
+
+        /* ── Footer ── */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 48px;
+            border-top: 1px solid var(--border);
+            background: var(--card);
+            font-size: 11px;
+            color: var(--muted);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ── Overlay ── */
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(28, 48, 32, 0.5);
+            backdrop-filter: blur(6px);
+        }
+
+        .overlay.open {
+            display: flex;
+        }
+
+        /* ── Detail Panel ── */
+        .panel {
+            margin-left: auto;
+            width: 100%;
+            max-width: 640px;
+            background: var(--card);
+            height: 100%;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -8px 0 40px rgba(28, 48, 32, 0.15);
+        }
+
+        .panel-image {
+            position: relative;
+            height: 210px;
+            flex-shrink: 0;
+        }
+
+        .panel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.72;
+        }
+
+        .panel-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--card) 0%, transparent 55%);
+        }
+
+        .panel-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(4px);
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+
+        .panel-close:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .panel-title-block {
+            position: absolute;
+            bottom: 18px;
+            left: 24px;
+        }
+
+        .panel-eyebrow {
+            font-size: 9px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .panel-name {
+            font-family: 'Lora', serif;
+            font-size: 26px;
+            font-weight: 500;
+        }
+
+        .panel-subtitle {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .panel-desc {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 20px;
+            align-items: start;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-desc p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .panel-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: right;
+        }
+
+        .panel-price-sub {
+            font-size: 10px;
+            color: var(--muted);
+            text-align: right;
+            margin-top: 1px;
+        }
+
+        .btn-add {
+            margin-top: 10px;
+            display: block;
+            width: 100%;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            padding: 10px 16px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            border-radius: 4px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-add:hover {
+            opacity: 0.88;
+        }
+
+        /* ── Tabs ── */
+        .tabs {
+            display: flex;
+            padding: 0 24px;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 12px 14px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--muted);
+            cursor: pointer;
+            margin-bottom: -1px;
+            font-family: inherit;
+            transition: color 0.2s, border-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--fg);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            padding: 24px;
+            flex: 1;
+        }
+
+        .tab-section {
+            display: none;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        .section-eyebrow {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        /* Ingredient row */
+        .ingredient-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .ing-name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .ing-role {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px;
+            line-height: 1.5;
+        }
+
+        .ing-amount {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            text-align: right;
+        }
+
+        .ing-pct {
+            font-size: 10px;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        .catatan-box {
+            margin-top: 18px;
+            padding: 12px 14px;
+            background: var(--secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .note-plain {
+            margin-top: 18px;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* Benefits */
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+        .benefit-icon {
+            color: var(--primary);
+            flex-shrink: 0;
+            margin-top: 1px;
+            font-size: 13px;
+        }
+
+        .benefit-item p {
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .warning-box {
+            margin-top: 20px;
+            padding: 12px 14px;
+            background: #FFF8E7;
+            border-left: 3px solid var(--accent);
+            border-radius: 4px;
+            font-size: 11px;
+            color: #7A5C2A;
+            line-height: 1.65;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 960px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 14px 20px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 36px 20px;
+            }
+
+            .hero-sub {
+                max-width: 100%;
+            }
+
+            .filter-bar {
+                padding: 12px 20px;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            footer {
+                padding: 18px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .panel-desc {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                padding: 0 16px;
+            }
+
+            .tab-content {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🍃</span>
+            <span class="logo-text">Dapur Klepon</span>
+        </div>
+        <nav>
+            <a href="#">Katalog</a>
+            <a href="#">Resep</a>
+            <a href="#">Tentang Kami</a>
+            <a href="#">Pesan</a>
+        </nav>
+        <button class="btn-pesan">Pesan Sekarang</button>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div>
+            <p class="hero-eyebrow">🍃 Jajanan Pasar Tradisional Nusantara</p>
+            <h1>Klepon Asli,<br><em>Dibuat dengan Cinta.</em></h1>
+        </div>
+        <p class="hero-sub">Tanpa pewarna buatan, tanpa pengawet kimia. Setiap butir klepon kami dibuat dari bahan-bahan
+            alami pilihan mengikuti resep leluhur yang teruji turun-temurun.</p>
+    </section>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+        <span class="filter-label">Kategori</span>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="SEMUA">Semua</button>
+            <button class="filter-btn" data-filter="KLASIK">Klasik</button>
+            <button class="filter-btn" data-filter="VARIAN">Varian</button>
+            <button class="filter-btn" data-filter="PREMIUM">Premium</button>
+        </div>
+        <span class="filter-count" id="filter-count">6 produk</span>
+    </div>
+
+    <!-- Product grid -->
+    <main>
+        <div class="product-grid" id="product-grid"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <span>© 2025 Dapur Klepon. Dibuat dengan bahan alami pilihan.</span>
+        <div class="footer-right">
+            <span>🍃</span>
+            <span>Tanpa Pengawet · Tanpa Pewarna Buatan</span>
+        </div>
+    </footer>
+
+    <!-- Detail overlay -->
+    <div class="overlay" id="overlay">
+        <div class="panel" id="panel">
+            <div class="panel-image" id="panel-image">
+                <img id="panel-img" src="" alt="" />
+                <div class="panel-gradient"></div>
+                <button class="panel-close" id="panel-close">✕</button>
+                <div class="panel-title-block">
+                    <p class="panel-eyebrow" id="panel-category"></p>
+                    <h2 class="panel-name" id="panel-name"></h2>
+                    <p class="panel-subtitle" id="panel-subtitle"></p>
+                </div>
+            </div>
+
+            <div class="panel-desc">
+                <p id="panel-description"></p>
+                <div>
+                    <p class="panel-price" id="panel-price"></p>
+                    <p class="panel-price-sub">/ per porsi</p>
+                    <button class="btn-add">Pesan Sekarang</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="kulit">Bahan Kulit</button>
+                <button class="tab-btn" data-tab="isian">Bahan Isian</button>
+                <button class="tab-btn" data-tab="taburan">Bahan Taburan</button>
+                <button class="tab-btn" data-tab="manfaat">Manfaat</button>
+            </div>
+
+            <div class="tab-content">
+                <div class="tab-section active" id="tab-kulit">
+                    <p class="section-eyebrow" id="kulit-eyebrow"></p>
+                    <div id="kulit-list"></div>
+                    <div class="catatan-box" id="catatan-box" style="display:none"></div>
+                </div>
+                <div class="tab-section" id="tab-isian">
+                    <p class="section-eyebrow" id="isian-eyebrow"></p>
+                    <div id="isian-list"></div>
+                    <p class="note-plain">Isian gula merah yang disisir halus akan mencair saat klepon direbus dalam air
+                        mendidih, menciptakan efek meledak manis khas klepon saat digigit.</p>
+                </div>
+                <div class="tab-section" id="tab-taburan">
+                    <p class="section-eyebrow" id="taburan-eyebrow"></p>
+                    <div id="taburan-list"></div>
+                    <p class="note-plain">Kelapa parut dikukus bersama daun pandan selama ±5 menit sebelum digunakan,
+                        agar matang merata dan beraroma harum. Klepon langsung digulingkan ke kelapa saat masih panas.
+                    </p>
+                </div>
+                <div class="tab-section" id="tab-manfaat">
+                    <p class="section-eyebrow">Manfaat &amp; Nilai Gizi</p>
+                    <div id="manfaat-list"></div>
+                    <div class="warning-box">⚠️ Klepon mengandung gula dan karbohidrat. Konsumsi secukupnya sebagai
+                        bagian dari pola makan seimbang. Penderita diabetes disarankan berkonsultasi dengan dokter.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 1, name: "Klepon Original", subtitle: "Resep Tradisional Nusantara",
+                category: "KLASIK", price: "Rp 25.000",
+                imageId: "assets/images/klepon-original.jpg", imageColor: "#c8e6c9",
+                tagline: "Manis gula merah meledak di setiap gigitan.",
+                description: "Klepon klasik berbahan tepung ketan putih dengan pewarna alami air daun suji dan pandan, berisi gula merah pilihan, dan dibalut kelapa parut yang gurih. Dibuat tanpa pewarna buatan, mengikuti resep leluhur Jawa.",
+                kulit: [
+                    { name: "Tepung Ketan Putih", amount: "250 gram", pct: "~44%", role: "Bahan utama kulit, memberi tekstur kenyal khas klepon" },
+                    { name: "Tepung Beras", amount: "25 gram", pct: "~4,5%", role: "Pengeras ringan agar kulit tidak terlalu lembek" },
+                    { name: "Air Daun Suji / Pandan (hangat)", amount: "200 ml", pct: "~35%", role: "Pewarna alami hijau sekaligus pemberi aroma harum pandan" },
+                    { name: "Air Kapur Sirih (opsional)", amount: "±5 gram", pct: "~1%", role: "Memperkuat warna hijau dan membuat kulit lebih kenyal" },
+                    { name: "Garam", amount: "½ sdt / ±2 gram", pct: "~0,5%", role: "Penyeimbang rasa manis dan penguat cita rasa keseluruhan" },
+                ],
+                isian: [
+                    { name: "Gula Merah (disisir halus)", amount: "100 gram", pct: "~18%", role: "Isian utama, mencair saat klepon direbus hingga meledak manis di mulut" },
+                ],
+                taburan: [
+                    { name: "Kelapa Parut Kasar (setengah tua)", amount: "150 gram", pct: "—", role: "Balutan luar yang gurih dan sedikit manis alami" },
+                    { name: "Garam", amount: "¼ sdt / ±1 gram", pct: "—", role: "Penyedap kelapa parut agar tidak hambar" },
+                    { name: "Daun Pandan", amount: "1 lembar (potong-potong)", pct: "—", role: "Dikukus bersama kelapa untuk menambah aroma wangi" },
+                ],
+                manfaat: [
+                    "Sumber karbohidrat kompleks dari tepung ketan untuk energi tahan lama",
+                    "Gula merah mengandung zat besi, kalsium, dan mineral alami lebih tinggi dari gula pasir",
+                    "Daun pandan kaya antioksidan dan bersifat menenangkan (anti-anxiety alami)",
+                    "Kelapa parut mengandung lemak sehat MCT (medium-chain triglycerides)",
+                    "Bebas pewarna sintetis — warna hijau 100% dari daun suji dan pandan segar",
+                    "Air kapur sirih membantu menjaga tekstur kenyal tanpa bahan pengawet",
+                ],
+                catatan: "Total berat adonan kulit + isian berkisar antara 550–580 gram. Persentase dihitung berdasarkan total berat bahan utama sebelum matang. Takaran menghasilkan sekitar 30–35 butir klepon.",
+                badge: "Favorit"
+            },
+            {
+                id: 2, name: "Klepon Ubi Ungu", subtitle: "Variasi Warna Alami",
+                category: "VARIAN", price: "Rp 28.000",
+                imageId: "assets/images/klepon-ubi-ungi.jpg", imageColor: "#e8d5f0",
+                tagline: "Ungu alami ubi, kenyal sempurna di lidah.",
+                description: "Variasi klepon dengan tambahan ubi ungu kukus sebagai pengganti sebagian tepung ketan, menghasilkan warna ungu natural yang cantik tanpa pewarna buatan dengan cita rasa sedikit earthy.",
+                kulit: [
+                    { name: "Tepung Ketan Putih", amount: "175 gram", pct: "~32%", role: "Bahan utama kulit, memberi tekstur kenyal" },
+                    { name: "Ubi Ungu Kukus (haluskan)", amount: "100 gram", pct: "~18%", role: "Pewarna ungu alami sekaligus penambah serat dan rasa" },
+                    { name: "Tepung Beras", amount: "25 gram", pct: "~4,5%", role: "Pengeras ringan adonan" },
+                    { name: "Air Hangat", amount: "150 ml", pct: "~27%", role: "Pengikat adonan" },
+                    { name: "Garam", amount: "½ sdt / ±2 gram", pct: "~0,5%", role: "Penyeimbang rasa" },
+                ],
+                isian: [
+                    { name: "Gula Merah (disisir halus)", amount: "100 gram", pct: "~18%", role: "Isian manis yang meledak saat digigit" },
+                ],
+                taburan: [
+                    { name: "Kelapa Parut Kasar (setengah tua)", amount: "150 gram", pct: "—", role: "Balutan gurih pelengkap" },
+                    { name: "Garam", amount: "¼ sdt", pct: "—", role: "Penyedap kelapa" },
+                    { name: "Daun Pandan", amount: "1 lembar", pct: "—", role: "Pewangi saat mengukus kelapa" },
+                ],
+                manfaat: [
+                    "Ubi ungu kaya antosianin — antioksidan kuat untuk kesehatan jantung dan otak",
+                    "Kandungan serat tinggi dari ubi membantu pencernaan",
+                    "Indeks glikemik lebih rendah dibanding klepon biasa berkat ubi",
+                    "Warna ungu 100% alami tanpa pewarna sintetis",
+                    "Gula merah sebagai isian mengandung mineral alami lebih kaya",
+                ],
+                badge: "Baru"
+            },
+            {
+                id: 3, name: "Klepon Matcha", subtitle: "Sentuhan Teh Hijau Jepang",
+                category: "PREMIUM", price: "Rp 32.000",
+                imageId: "assets/images/klepon-maca.jpg", imageColor: "#b2dfdb",
+                tagline: "Perpaduan tradisi Jawa dan nuansa Jepang.",
+                description: "Klepon premium dengan tambahan matcha grade culinary pada kulit adonan, mempertemukan tradisi jajanan pasar Nusantara dengan cita rasa teh hijau Jepang yang earthy dan sedikit pahit.",
+                kulit: [
+                    { name: "Tepung Ketan Putih", amount: "230 gram", pct: "~41%", role: "Bahan utama kulit kenyal" },
+                    { name: "Tepung Beras", amount: "20 gram", pct: "~3,5%", role: "Pengeras adonan" },
+                    { name: "Matcha Powder (culinary grade)", amount: "10 gram", pct: "~1,8%", role: "Pemberi warna hijau tua dan rasa teh yang khas" },
+                    { name: "Air Pandan Hangat", amount: "190 ml", pct: "~34%", role: "Pengikat adonan dan penguat aroma hijau" },
+                    { name: "Garam", amount: "½ sdt / ±2 gram", pct: "~0,5%", role: "Penyeimbang cita rasa" },
+                ],
+                isian: [
+                    { name: "Gula Merah (disisir halus)", amount: "80 gram", pct: "~14%", role: "Manis legit yang kontras dengan pahit matcha" },
+                    { name: "Coklat Dark 70% (cincang)", amount: "20 gram", pct: "~3,5%", role: "Lapisan tambahan dalam isian, memperkaya rasa" },
+                ],
+                taburan: [
+                    { name: "Kelapa Parut Kasar", amount: "150 gram", pct: "—", role: "Balutan gurih klasik" },
+                    { name: "Garam", amount: "¼ sdt", pct: "—", role: "Penyedap" },
+                    { name: "Daun Pandan", amount: "1 lembar", pct: "—", role: "Pewangi kelapa" },
+                ],
+                manfaat: [
+                    "Matcha mengandung L-theanine — meningkatkan fokus tanpa menyebabkan gugup",
+                    "Kaya katekin (EGCG), antioksidan kuat pencegah radikal bebas",
+                    "Dark chocolate 70% mengandung flavonoid untuk kesehatan kardiovaskular",
+                    "Kombinasi matcha + gula merah memberikan energi stabil tanpa lonjakan gula darah drastis",
+                    "Bebas perasa dan pewarna buatan",
+                ]
+            },
+            {
+                id: 4, name: "Klepon Mini Klasik", subtitle: "Ukuran Gigitan, Rasa Penuh",
+                category: "KLASIK", price: "Rp 20.000",
+                imageId: "assets/images/klepon-mini.jpg", imageColor: "#dcedc8",
+                tagline: "Satu gigit, satu ledakan rasa.",
+                description: "Versi mini dari klepon original dengan diameter lebih kecil (±2 cm), cocok untuk sajian pesta, hampers, atau camilan anak-anak. Isian gula merah tetap padat dan mengucur saat digigit.",
+                kulit: [
+                    { name: "Tepung Ketan Putih", amount: "250 gram", pct: "~44%", role: "Kulit kenyal utama" },
+                    { name: "Tepung Beras", amount: "25 gram", pct: "~4,5%", role: "Penstabil tekstur" },
+                    { name: "Air Daun Suji / Pandan (hangat)", amount: "200 ml", pct: "~35%", role: "Pewarna dan pewangi alami" },
+                    { name: "Garam", amount: "½ sdt / ±2 gram", pct: "~0,5%", role: "Penyeimbang rasa" },
+                ],
+                isian: [
+                    { name: "Gula Merah (disisir sangat halus)", amount: "80 gram", pct: "~14%", role: "Isian manis — disisir sangat halus agar mudah masuk ukuran mini" },
+                ],
+                taburan: [
+                    { name: "Kelapa Parut Halus (setengah tua)", amount: "150 gram", pct: "—", role: "Parutan lebih halus agar menempel sempurna di klepon mini" },
+                    { name: "Garam", amount: "¼ sdt", pct: "—", role: "Penyedap" },
+                    { name: "Daun Pandan", amount: "1 lembar", pct: "—", role: "Pewangi kukusan kelapa" },
+                ],
+                manfaat: [
+                    "Porsi lebih kecil cocok untuk kontrol kalori tanpa mengorbankan kenikmatan",
+                    "Takaran gula per butir lebih sedikit — ramah untuk anak-anak",
+                    "Tepung ketan sebagai sumber karbohidrat yang cepat memberi energi",
+                    "Kelapa parut kaya serat dan lemak sehat alami",
+                ],
+                catatan: "Ukuran mini menghasilkan sekitar 60–70 butir per resep dengan berat adonan yang sama.",
+                badge: "Favorit Anak"
+            }
+        ];
+
+        let activeFilter = "SEMUA";
+
+        function renderGrid() {
+            const grid = document.getElementById("product-grid");
+            const filtered = activeFilter === "SEMUA" ? products : products.filter(p => p.category === activeFilter);
+            document.getElementById("filter-count").textContent = filtered.length + " produk";
+            grid.innerHTML = filtered.map(p => `
+      <article class="product-card" onclick="openPanel(${p.id})">
+        <div class="card-image" style="background-color:${p.imageColor}">
+          <img src="${p.imageId}" alt="${p.name}" loading="lazy" />
+          ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+          <span class="card-category">${p.category}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-row">
+            <div>
+              <h2 class="card-name">${p.name}</h2>
+              <p class="card-subtitle">${p.subtitle}</p>
+            </div>
+            <span class="card-price">${p.price}</span>
+          </div>
+          <p class="card-tagline">${p.tagline}</p>
+          <div class="card-cta">Lihat Detail Resep ›</div>
+        </div>
+      </article>
+    `).join("");
+        }
+
+        function ingRow(ing) {
+            return `
+      <div class="ingredient-row">
+        <div>
+          <p class="ing-name">${ing.name}</p>
+          <p class="ing-role">${ing.role}</p>
+        </div>
+        <div>
+          <p class="ing-amount">${ing.amount}</p>
+          <p class="ing-pct">${ing.pct}</p>
+        </div>
+      </div>
+    `;
+        }
+
+        function openPanel(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+
+            document.getElementById("panel-img").src = `${p.imageId}`;
+            document.getElementById("panel-img").alt = p.name;
+            document.getElementById("panel-image").style.backgroundColor = p.imageColor;
+            document.getElementById("panel-category").textContent = p.category;
+            document.getElementById("panel-name").textContent = p.name;
+            document.getElementById("panel-subtitle").textContent = p.subtitle;
+            document.getElementById("panel-description").textContent = p.description;
+            document.getElementById("panel-price").textContent = p.price;
+
+            document.getElementById("kulit-eyebrow").textContent = `Bahan Kulit — ${p.kulit.length} bahan`;
+            document.getElementById("kulit-list").innerHTML = p.kulit.map(ingRow).join("");
+
+            const catatanBox = document.getElementById("catatan-box");
+            if (p.catatan) {
+                catatanBox.style.display = "block";
+                catatanBox.textContent = "📝 " + p.catatan;
+            } else {
+                catatanBox.style.display = "none";
+            }
+
+            document.getElementById("isian-eyebrow").textContent = `Bahan Isian — ${p.isian.length} bahan`;
+            document.getElementById("isian-list").innerHTML = p.isian.map(ingRow).join("");
+
+            document.getElementById("taburan-eyebrow").textContent = `Bahan Taburan — ${p.taburan.length} bahan`;
+            document.getElementById("taburan-list").innerHTML = p.taburan.map(ingRow).join("");
+
+            document.getElementById("manfaat-list").innerHTML = p.manfaat.map(b => `
+      <div class="benefit-item">
+        <span class="benefit-icon">🍃</span>
+        <p>${b}</p>
+      </div>
+    `).join("");
+
+            switchTab("kulit");
+            document.getElementById("overlay").classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closePanel() {
+            document.getElementById("overlay").classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        function switchTab(name) {
+            document.querySelectorAll(".tab-btn").forEach(btn =>
+                btn.classList.toggle("active", btn.dataset.tab === name)
+            );
+            document.querySelectorAll(".tab-section").forEach(sec =>
+                sec.classList.toggle("active", sec.id === "tab-" + name)
+            );
+        }
+
+        document.getElementById("overlay").addEventListener("click", e => {
+            if (e.target === document.getElementById("overlay")) closePanel();
+        });
+        document.getElementById("panel-close").addEventListener("click", closePanel);
+        document.querySelectorAll(".tab-btn").forEach(btn =>
+            btn.addEventListener("click", () => switchTab(btn.dataset.tab))
+        );
+        document.querySelectorAll(".filter-btn").forEach(btn =>
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeFilter = btn.dataset.filter;
+                renderGrid();
+            })
+        );
+        document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
+
+        renderGrid();
+    </script>
+</body>
+
+</html>
